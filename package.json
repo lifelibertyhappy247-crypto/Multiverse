@@ -1,0 +1,9 @@
+{
+  "name": "multiverse-kjos-auth-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-neutral KJOS authorization and audit primitives; not a deployed authentication service.",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
