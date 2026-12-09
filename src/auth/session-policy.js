@@ -6,7 +6,7 @@
 export function createSessionPolicy({
   production = true,
   maxAgeSeconds = 60 * 60 * 8,
-  cookieName = "__Host-kjos_session"
+  cookieName = production ? "__Host-kjos_session" : "kjos_session"
 } = {}) {
   if (!Number.isInteger(maxAgeSeconds) || maxAgeSeconds < 300 || maxAgeSeconds > 86400) {
     throw new RangeError("Session max age must be between 5 minutes and 24 hours");
