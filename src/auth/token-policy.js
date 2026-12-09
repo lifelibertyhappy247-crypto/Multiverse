@@ -26,7 +26,7 @@ export function validateVerifiedClaims(claims, {
     return { allowed: false, reason: "not_yet_valid" };
   }
 
-  const scopes = new Set(typeof claims.scope === "string" ? claims.scope.split(/\\s+/).filter(Boolean) : []);
+  const scopes = new Set(typeof claims.scope === "string" ? claims.scope.split(/\s+/).filter(Boolean) : []);
   if (!requiredScopes.every(scope => scopes.has(scope))) {
     return { allowed: false, reason: "insufficient_scope" };
   }
