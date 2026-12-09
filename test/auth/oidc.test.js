@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createAuthorizationRequest, createPkcePair, validateOidcConfiguration } from "../../src/auth/oidc.js";
 
 const config = {
@@ -39,5 +40,5 @@ test("builds authorization code request with state, nonce, and S256", () => {
   assert.ok(url.searchParams.get("state"));
   assert.ok(url.searchParams.get("nonce"));
   assert.ok(result.transaction.codeVerifier);
-  assert.equal(url.searchParams.get("code_challenge"), createPkcePair().challenge === url.searchParams.get("code_challenge") ? url.searchParams.get("code_challenge") : url.searchParams.get("code_challenge"));
+  assert.equal(url.searchParams.get("code_challenge"), createHash("sha256").update(result.transaction.codeVerifier).digest("base64url"));
 });
