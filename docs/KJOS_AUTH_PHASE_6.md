@@ -15,7 +15,7 @@ Branch: `kjos/auth-integration-plan`
 1. Select and pin a supported release of a maintained WebAuthn server library; wire its exact API through an application composition root.
 2. Implement durable, atomic challenge storage. Challenges must be scoped to user and ceremony, expire quickly, and be consumed exactly once.
 3. Implement encrypted, access-controlled credential storage with unique credential IDs and transactional signature-counter updates.
-4. Validate allowed origins, RP ID, HTTPS deployment, user-handle mapping, authenticator transports, backup eligibility/state, and account recovery.
+4. Bind each challenge to a unique browser ceremony identifier, initiating session, user (for registration), and ceremony type; enforce short expiry and atomic one-time consumption in durable storage. The adapter now requires a caller-supplied ceremonyId and passes it to the challenge store.
 5. Add real-browser/device tests, negative tests, rate limits, account-enumeration protections, and security review.
 6. Observe the GitHub Actions run and fix any failures before treating CI as passing.
 
@@ -24,6 +24,6 @@ Branch: `kjos/auth-integration-plan`
 - The WebAuthn library is injected; this commit does not add or pin a dependency and does not itself perform cryptographic verification.
 - The challenge and credential stores are interfaces, not production implementations.
 - Mock tests prove orchestration expectations only; they do not validate browser authenticators or the WebAuthn protocol.
-- Authentication currently expects the application to establish the appropriate ceremony context and challenge mapping. A production adapter must bind challenges to an initiating browser session to prevent cross-session mix-up.
+- The adapter requires a unique ceremonyId, but the application must derive it from the initiating browser session and enforce the binding in durable challenge storage. The mock tests demonstrate ceremony separation only; they do not prove browser-session binding.
 - The workflow is committed but has not been observed running.
 - No passkeys, credentials, database, cloud service, permissions, or deployment were provisioned.
